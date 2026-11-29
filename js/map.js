@@ -76,7 +76,7 @@ function renderChips() {
 function matches(b) {
   if (activeCategory !== 'All' && b.category !== activeCategory) return false;
   if (!query) return true;
-  const haystack = `${b.name} ${b.description} ${b.category} ${b.address}`.toLowerCase();
+  const haystack = `${b.name} ${b.description} ${b.category}`.toLowerCase();
   return haystack.includes(query);
 }
 
@@ -133,7 +133,6 @@ function render({ fit = false } = {}) {
           el('span', { class: 'tag' }, b.category),
           el('span', { class: 'biz-name' }, b.name),
           el('span', { class: 'biz-desc' }, b.description),
-          el('span', { class: 'biz-address' }, b.address),
         ),
       ),
     ),

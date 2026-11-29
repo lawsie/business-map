@@ -75,6 +75,7 @@
       <p class="eyebrow">Join the map</p>
       <h2 id="dialog-title">Add your <em>business</em></h2>
       <p class="muted">Tell us a little about what you do. We’ll take a look and add you to the map, usually within a few days.</p>
+      <p class="public-note">Everything you enter here will be shown publicly on the map, so please don’t include anything private.</p>
 
       <form id="submit-form" novalidate>
         <div class="field">
@@ -100,21 +101,17 @@
           <input id="f-website" name="website" maxlength="300" placeholder="example.com or @yourhandle" autocomplete="url">
         </div>
 
-        <div class="field">
-          <label for="f-address">Address or postcode</label>
+        <fieldset class="field">
+          <legend>Where are you?</legend>
+          <p class="field-note">If you work from home, please put your pin on your town or village rather than your house.</p>
+          <label for="f-address" class="visually-hidden">Search for a place or postcode</label>
           <div class="input-row">
-            <input id="f-address" name="address" required maxlength="300" autocomplete="street-address">
+            <input id="f-address" name="address" maxlength="300" placeholder="Search a town, street or postcode" autocomplete="off">
             <button type="button" id="find-address" class="btn btn-outline">Find</button>
           </div>
           <div id="mini-map" class="mini-map" aria-label="Choose your location on the map"></div>
           <span id="location-hint" class="field-note" aria-live="polite"></span>
-        </div>
-
-        <div class="field">
-          <label for="f-email">Your email <span class="optional">private, never shown</span></label>
-          <input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email">
-          <span class="field-note">Just in case we have a question about your listing.</span>
-        </div>
+        </fieldset>
 
         <div class="hp" aria-hidden="true">
           <label for="f-fax">Leave this empty</label>

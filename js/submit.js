@@ -50,7 +50,7 @@ function setHint(text, tone = '') {
 async function findAddress() {
   const q = addressInput.value.trim();
   if (!q) {
-    setHint('Type your address or postcode first.', 'error');
+    setHint('Type a town, street or postcode first.', 'error');
     addressInput.focus();
     return;
   }
@@ -64,7 +64,7 @@ async function findAddress() {
     if (!res.ok) throw new Error(`Geocoder responded ${res.status}`);
     const [hit] = await res.json();
     if (!hit) {
-      setHint('We couldn’t find that address. Try a postcode, or just click the map to drop your pin.', 'error');
+      setHint('We couldn’t find that. Try a postcode or town, or just click the map to drop your pin.', 'error');
       return;
     }
     placePin(L.latLng(Number(hit.lat), Number(hit.lon)), { zoom: 17 });
@@ -100,7 +100,7 @@ function resetForm() {
   form.reset();
   updateCount();
   showError('');
-  setHint('Search for your address, then drag the pin to fine-tune. Or just click the map.');
+  setHint('Search, then drag the pin to fine-tune. Or just click the map.');
   if (pin) {
     pin.remove();
     pin = null;
@@ -140,7 +140,7 @@ form.addEventListener('submit', async (e) => {
   }
 
   if (!pin) {
-    showError('Please put your business on the map: search for your address or click the map.');
+    showError('Please put your business on the map: search for a place or click the map.');
     addressInput.focus();
     return;
   }
@@ -157,14 +157,14 @@ form.addEventListener('submit', async (e) => {
     return;
   }
 
+  // Only public listing details are sent. The address box is just for finding
+  // the pin and is never saved.
   const { lat, lng } = pin.getLatLng();
   const row = {
     name: form.elements.name.value.trim(),
     category: categorySelect.value,
     description: descInput.value.trim(),
     website,
-    contact_email: form.elements.email.value.trim(),
-    address: addressInput.value.trim(),
     lat: Number(lat.toFixed(6)),
     lng: Number(lng.toFixed(6)),
   };

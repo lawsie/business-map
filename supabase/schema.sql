@@ -1,8 +1,14 @@
 -- =====================================================================
 -- Community Business Map: Supabase setup
 -- Paste this whole file into Supabase > SQL Editor > Run.
--- Safe to re-run.
+-- Safe to re-run (it also upgrades databases set up with older versions).
+--
+-- Privacy: this collects no private data. Every stored field is something
+-- the business chose to show publicly on the map. No emails, no addresses.
 -- =====================================================================
+
+-- The public view depends on the table, so drop it first; it's recreated below.
+drop view if exists public.approved_businesses;
 
 -- ---------- Tables ----------------------------------------------------
 
@@ -13,13 +19,15 @@ create table if not exists public.businesses (
   description   text not null check (char_length(description) between 1 and 280),
   category      text not null check (char_length(category) between 1 and 40),
   website       text check (website is null or (website ~* '^https?://' and char_length(website) <= 300)),
-  contact_email text not null check (contact_email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' and char_length(contact_email) <= 200),
-  address       text not null check (char_length(address) between 1 and 300),
   lat           double precision not null check (lat between -90 and 90),
   lng           double precision not null check (lng between -180 and 180),
   status        text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
   reviewed_at   timestamptz
 );
+
+-- Upgrade older setups: remove the private columns we no longer collect.
+alter table public.businesses drop column if exists contact_email;
+alter table public.businesses drop column if exists address;
 
 create index if not exists businesses_status_idx on public.businesses (status);
 
@@ -75,13 +83,12 @@ create policy "Admins can delete businesses"
 
 -- ---------- Public view (what the map reads) -------------------------
 -- Runs with the owner's rights so it can see approved rows, but it only
--- ever exposes approved businesses, and never their contact_email.
+-- ever exposes approved businesses.
 
-drop view if exists public.approved_businesses;
 create view public.approved_businesses
 with (security_invoker = false)
 as
-  select id, name, description, category, website, address, lat, lng
+  select id, name, description, category, website, lat, lng
   from public.businesses
   where status = 'approved';
 

@@ -2,7 +2,7 @@
 
 A map of local businesses. Businesses add themselves through a short form, an approver reviews each one, and approved businesses appear as pins with a short description.
 
-- **Public map:** `index.html`. Search, category filters, and an "Add your business" form with address lookup and a draggable pin.
+- **Public map:** `index.html`. Search, category filters, and an "Add your business" form with place search and a draggable pin.
 - **Approver page:** `admin.html`. Sign in, then approve, reject, unpublish or delete submissions.
 - **No build step, no server.** Plain HTML/CSS/JS on any static host. Data lives in a free [Supabase](https://supabase.com) project.
 
@@ -34,7 +34,10 @@ supabaseUrl: 'https://abcdefgh.supabase.co',
 supabaseAnonKey: 'eyJ...',
 ```
 
-The anon key is meant to be public. The database rules only let visitors **add** pending submissions and **read** approved businesses, and contact emails are never shown publicly. **Never** put the `service_role` key in this file.
+The anon key is meant to be public. The database rules only let visitors **add** pending submissions and **read** approved businesses. **Never** put the `service_role` key in this file.
+
+### Optional: add example businesses
+To see some pins while testing, run [`supabase/seed.sql`](supabase/seed.sql) in the SQL Editor. It adds four made-up, already-approved businesses. The file also has a one-line `delete` to remove them before launch.
 
 You can also change the map's starting point, the zoom level and the category list in `config.js`.
 
@@ -61,7 +64,14 @@ Browsers block ES modules on `file://`, so serve the folder:
 npx serve .            # or: python -m http.server 8000
 ```
 
+## Privacy
+The site is designed to collect as little personal data as possible:
+- **Only public details are stored:** business name, category, description, an optional website link and a map pin. There are no email addresses, phone numbers or street addresses.
+- **The search box isn't saved.** The place search in the form only positions the pin, and what's typed there is never stored.
+- **The form says it's public.** It tells people everything they enter will be shown on the map, and asks home-based businesses to pin their town or village rather than their house.
+- **What remains:** for sole traders, a listing can still count as information about a person, even though they chose to publish it. Like any website, the hosting providers (Supabase, GitHub Pages or Netlify) also keep short-lived technical logs that include visitors' IP addresses.
+
 ## Notes
-- Address search uses OpenStreetMap's free [Nominatim](https://nominatim.org) service. It's fine for occasional sign-ups, and businesses can always click the map instead.
+- Place search uses OpenStreetMap's free [Nominatim](https://nominatim.org) service. It's fine for occasional sign-ups, and businesses can always click the map instead.
 - Map tiles are © OpenStreetMap contributors and © CARTO.
 - Supabase pauses free projects after about a week with no activity. Visiting the site wakes it up again, or you can restore the project from the dashboard.
