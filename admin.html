@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Review submissions · Community Business Map</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 42'%3E%3Cpath d='M16 40.5S29.5 27.6 29.5 17A13.5 13.5 0 0 0 2.5 17C2.5 27.6 16 40.5 16 40.5z' fill='%23C4806A'/%3E%3Ccircle cx='16' cy='16.5' r='5.2' fill='%23FDFAF7'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <svg class="brand-pin" viewBox="0 0 32 42" aria-hidden="true"><path d="M16 40.5S29.5 27.6 29.5 17A13.5 13.5 0 0 0 2.5 17C2.5 27.6 16 40.5 16 40.5z"/><circle cx="16" cy="16.5" r="5.2"/></svg>
+        <span>Local <em>&amp;</em> Independent</span>
+      </a>
+      <button type="button" id="sign-out" class="btn btn-ghost" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="admin-main wrap">
+    <p id="admin-message" class="admin-message" role="status" hidden></p>
+
+    <section id="login-view" hidden>
+      <form id="login-form" class="login-card">
+        <p class="eyebrow">Approvers only</p>
+        <h1>Sign <em>in</em></h1>
+        <p class="muted">Review new businesses before they appear on the map.</p>
+        <div class="field">
+          <label for="l-email">Email</label>
+          <input id="l-email" name="email" type="email" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="l-password">Password</label>
+          <input id="l-password" name="password" type="password" required autocomplete="current-password">
+        </div>
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <p class="eyebrow">Admin</p>
+      <h1 class="admin-title">Review <em>submissions</em></h1>
+      <p class="muted">Approved businesses appear on the public map straight away.</p>
+
+      <div class="tabs" role="tablist" aria-label="Submission status">
+        <button type="button" class="tab" role="tab" data-status="pending" aria-selected="true">Pending <span class="badge" data-count="pending">0</span></button>
+        <button type="button" class="tab" role="tab" data-status="approved" aria-selected="false">Live <span class="badge" data-count="approved">0</span></button>
+        <button type="button" class="tab" role="tab" data-status="rejected" aria-selected="false">Rejected <span class="badge" data-count="rejected">0</span></button>
+      </div>
+
+      <div id="review-list" class="review-list" role="tabpanel"></div>
+    </section>
+  </main>
+</body>
+</html>

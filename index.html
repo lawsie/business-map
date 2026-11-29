@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community Business Map</title>
+  <meta name="description" content="Discover the independent businesses that make our community.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 42'%3E%3Cpath d='M16 40.5S29.5 27.6 29.5 17A13.5 13.5 0 0 0 2.5 17C2.5 27.6 16 40.5 16 40.5z' fill='%23C4806A'/%3E%3Ccircle cx='16' cy='16.5' r='5.2' fill='%23FDFAF7'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="js/map.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <svg class="brand-pin" viewBox="0 0 32 42" aria-hidden="true"><path d="M16 40.5S29.5 27.6 29.5 17A13.5 13.5 0 0 0 2.5 17C2.5 27.6 16 40.5 16 40.5z"/><circle cx="16" cy="16.5" r="5.2"/></svg>
+        <span>Local <em>&amp;</em> Independent</span>
+      </a>
+      <button type="button" class="btn btn-primary" data-open-submit>Add your business</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">Shop local · Meet local</p>
+      <h1>The businesses <em>that make</em> our community</h1>
+      <p class="lede">From bakers to bookkeepers, discover the independent businesses near you, and the people behind them.</p>
+    </section>
+
+    <section class="explorer wrap" aria-label="Business map">
+      <aside class="panel">
+        <div class="panel-head">
+          <label class="search">
+            <span class="visually-hidden">Search businesses</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="search" type="search" placeholder="Search by name or what they do" autocomplete="off">
+          </label>
+          <div id="chips" class="chips" role="group" aria-label="Filter by category"></div>
+          <p id="count" class="count" aria-live="polite"></p>
+        </div>
+        <ul id="list" class="biz-list"></ul>
+      </aside>
+
+      <div class="map-card">
+        <div id="map" role="region" aria-label="Map of businesses"></div>
+        <p id="notice" class="notice" hidden></p>
+      </div>
+    </section>
+
+    <section class="cta wrap">
+      <div class="cta-card">
+        <div>
+          <p class="eyebrow">Run a local business?</p>
+          <h2>Put yourself <em>on the map</em></h2>
+          <p>It’s free, takes two minutes, and helps neighbours find you. We check each listing before it goes live.</p>
+        </div>
+        <button type="button" class="btn btn-light" data-open-submit>Add your business</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>Made with care for our local community.</p>
+  </footer>
+
+  <dialog id="submit-dialog" class="dialog" aria-labelledby="dialog-title">
+    <button type="button" class="dialog-close" data-close aria-label="Close">×</button>
+
+    <div id="form-view">
+      <p class="eyebrow">Join the map</p>
+      <h2 id="dialog-title">Add your <em>business</em></h2>
+      <p class="muted">Tell us a little about what you do. We’ll take a look and add you to the map, usually within a few days.</p>
+
+      <form id="submit-form" novalidate>
+        <div class="field">
+          <label for="f-name">Business name</label>
+          <input id="f-name" name="name" required maxlength="80" autocomplete="organization" autofocus>
+        </div>
+
+        <div class="field">
+          <label for="f-category">Category</label>
+          <select id="f-category" name="category" required>
+            <option value="" disabled selected>Choose one…</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-desc">Short description</label>
+          <textarea id="f-desc" name="description" required maxlength="280" rows="3" placeholder="What you do, in a sentence or two"></textarea>
+          <span id="desc-count" class="field-note" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="f-website">Website or Instagram <span class="optional">optional</span></label>
+          <input id="f-website" name="website" maxlength="300" placeholder="example.com or @yourhandle" autocomplete="url">
+        </div>
+
+        <div class="field">
+          <label for="f-address">Address or postcode</label>
+          <div class="input-row">
+            <input id="f-address" name="address" required maxlength="300" autocomplete="street-address">
+            <button type="button" id="find-address" class="btn btn-outline">Find</button>
+          </div>
+          <div id="mini-map" class="mini-map" aria-label="Choose your location on the map"></div>
+          <span id="location-hint" class="field-note" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="f-email">Your email <span class="optional">private, never shown</span></label>
+          <input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email">
+          <span class="field-note">Just in case we have a question about your listing.</span>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="f-fax">Leave this empty</label>
+          <input id="f-fax" name="company_fax" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit for review</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="success-view" class="success" hidden>
+      <div class="success-mark" aria-hidden="true">✓</div>
+      <h2>Thank <em>you!</em></h2>
+      <p class="muted">We’ve got your details. Once we’ve had a quick look, your business will appear on the map.</p>
+      <button type="button" class="btn btn-primary" data-close>Back to the map</button>
+    </div>
+  </dialog>
+</body>
+</html>
